@@ -1,0 +1,55 @@
+.hero{
+    height: 100vh;
+
+    background: 
+    linear-gradient(rgba(0, 0, 0, 1.0), rgba(0, 26, 13, 0.8)),;
+   
+    background-image: url(/HTML/images/dark-green.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    color: white;
+    text-align: center;
+}
+.header {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+
+}
+.hero p {
+    font-size: 1.0rem;
+    max-width: 600px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        font-display: swap;
+}
+
+        h1  {
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: -10.5px;
+        }
+        h2 {
+            color: #23e068;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin-top: 0.5px;
+            font-size: 3rem;
+        }
+        p {
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.6;
+        }

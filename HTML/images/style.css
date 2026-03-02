@@ -1,0 +1,21 @@
+.hero{
+    height: 100vh;
+
+    background: 
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 40, 20, 0.8)),;
+   
+    background-image: url(/HTML/images/dark-green.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    color: white;
+    text-align: center;
+}
