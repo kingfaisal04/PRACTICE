@@ -1,19 +1,12 @@
 
 .hero{
-    height: 100vh;
-    width: 100%;
-
-    background: 
-    linear-gradient(rgba(0, 0, 0, 1.0), rgba(0, 26, 13, 0.8)),;
-   
-    background-image: url(/HTML/images/Pricing-banner.png);
+    background-image: url('/HTML/images/banner-home.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     height: 100vh;
 
-    
-    display: flex;
+     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -32,8 +25,7 @@
     margin: 10px;
     margin-top: 10px;
     border-radius: 10px;
-    
-   }
+    } 
 
 .navbar 
 {
@@ -63,6 +55,7 @@
 
 }
 body {
+    background-image: url('/HTML/images/banner-home.png');
     margin: 0;
     padding: 0;
     box-sizing: border-box;
