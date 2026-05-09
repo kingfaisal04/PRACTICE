@@ -1,19 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <div class="w-80 h-[400px] group relative overshadow-hidden m-10 shadow-xl">
-        <img src="/bg.jpg" alt="background image" class="bg-cover w-full h-[300px]">
-        <p class="text-center text-gray-800 text-lg font-bold p-2">Banku & Tilapia</p>
-          <div class="flex justify-center">
-            <button class="text-xl bg-gray-300 hover:text-white hover:bg-blue-500 rounded-lg px-8 py-2"> <a href="#">Order Now</a></button>
-          </div>
-    </div>
-</body>
+<html lang="en" class="bg-black text-white font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Loisy'sKitchen</title>
+
+        <!-- Tailwind -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+        <!-- Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    </head>
+
+    <body class="bg-[#0a0a0a] text-[#f5f0e8]">
+
+        <!-- NAVBAR -->
+        <nav class="fixed top-0 left-0 w-full z-50 backdrop-blur bg-black/80 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-6 h-[70px] flex items-center justify-between">
+
+                <!-- Logo -->
+                <h1 class="text-2xl font-black tracking-tight font-[Playfair_Display]">
+                Loisy's<span class="text-yellow-400">Kitchen</span>
+                </h1>
+
+                <!-- Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm uppercase tracking-wide text-gray-400">
+                <a href="#" class="hover:text-white transition">Home</a>
+                <a href="#" class="hover:text-white transition">Menu</a>
+                <a href="#" class="hover:text-white transition">About</a>
+                <a href="#" class="hover:text-white transition">Contact</a>
+                </div>
+
+                <!-- CTA -->
+                <button class="bg-yellow-400 text-black px-5 py-2 text-sm font-medium hover:bg-yellow-500 transition">
+                Order Now
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="w-full md:h-[700px] mx-auto pt-[70px] bg-[url('herobg.jpg')] bg-cover bg-center bg-no-repeat">
+
+            <div class="flex flex-col px-12 md:px-16 py-12">
+
+                <p class="text-yellow-400 uppercase text-xs tracking-[2px] mb-4">
+                Premium Food Delivery · UK
+                </p>
+
+                <h1 class="font-serif text-6xl md:text-7xl font-black leading-tight mb-6">
+                Food that <br>
+                <span class="italic font-serif text-yellow-400">moves</span><br>
+                you.
+                </h1>
+
+                <p class="text-gray-400 max-w-md mb-8">
+                Handcrafted meals from the heart, spanning cultures and flavours,
+                delivered fresh to your door.<br>
+                <em class="text-yellow-400">Didi Feeli Ankasa!!!</em>
+                </p>
+
+                <div class="flex gap-4">
+                <button class="bg-yellow-400 text-black px-6 py-3 uppercase text-sm tracking-wide hover:bg-yellow-500 transition">
+                    Order Now
+                </button>
+                <button class="border border-white px-6 py-3 uppercase text-sm hover:bg-white hover:text-black transition">
+                    Our Story
+                </button>
+                </div>
+
+            </div>
+
+        </section>
+
+         <!-- SERVICES GRID-->
+          <div class="flex justify-between items-center mb-2 p-8">
+                    <div class="flex flex-col">
+                        <span class="text-sm tracking-[2px] text-yellow-400">Browse Loisy's Cuisine</span>
+                        <span class="text-5xl font-semibold font-serif mt-4">Explore Our<br>World Kitchen</span>
+                    </div>
+                        <button class="border border-white px-6 py-3 uppercase text-sm hover:bg-white hover:text-black transition" bg-red-300><a href="#">
+                            View Full Menu</a>
+                        </button>
+                </div>
+              
+            <div class="w-full bg-black/10 p-8 mb-24">
+                 
+                <div class="hidden gap-[10px]  mx-auto md:h-[250px] lg:h-[300px] md:grid grid-cols-2 lg:grid grid-cols-4">
+                     
+                    <div class="relative overflow-hidden hover:border-2 border-yellow-400 transition delay-500 duration-500">
+                        <img src="main1.jpg"
+                            class="w-full h-full object-cover brightness-55 hover:scale-105 transition duration-500"/>
+                        <span class="absolute bottom-8 left-8 px-2 py-1 text-sm font-serif uppercase">
+                          MAINS
+                      </span>
+                    </div>
+
+                    <div class="relative overflow-hidden hover:border-2 border-yellow-400 transition delay-500 duration-500">
+                        <img src="stew.jpg"
+                            class="w-full h-full object-cover brightness-55 hover:scale-105 transition duration-500"/>
+                        <span class="absolute bottom-8 left-8 px-2 py-1 text-sm font-serif uppercase">
+                            STEWS
+                        </span>
+                    </div>
+
+                    <div class="relative overflow-hidden hover:border-2 border-yellow-400 transition delay-500 duration-500">
+                        <img src="pastries.jpg"
+                            class="w-full h-full object-cover brightness-55 hover:scale-105 transition duration-500"/>
+                        <span class="absolute bottom-8 left-8 px-2 py-1 text-sm font-serif uppercase">
+                            PASTRIES
+                        </span>
+                    </div>
+
+                    <div class="relative overflow-hidden hover:border-2 border-yellow-400 transition delay-500 duration-500">
+                        <img src="soups.jpg"
+                            class="w-full h-full object-cover brightness-55 hover:scale-105 transition duration-500"/>
+                        <span class="absolute bottom-8 left-8 px-2 py-1 text-sm font-serif uppercase">
+                            SOUPS
+                        </span>
+                    </div>
+                </div>
+            </div>
+    </body>
 </html>

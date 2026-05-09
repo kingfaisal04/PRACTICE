@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FlavourHaus — Premium Food Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+        --black: #0a0a0a;
+        --white: #f5f0e8;
+        --cream: #f0e9d6;
+        --gold: #e8b84b;
+        --orange: #e05c2a;
+        --green: #2d5a3d;
+        --red: #c0392b;
+        --text: #f5f0e8;
+        --muted: #9a9080;
+        --border: rgba(245,240,232,0.12);
+        --card-bg: #141414;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+        background: var(--black);
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 300;
+        line-height: 1.6;
+        overflow-x: hidden;
+        }
+        .page { display: none; min-height: 100vh; }
+        .page.active { display: block; }
+
+        /* NAV */
+        nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 2.5rem;
+        height: 72px;
+        background: rgba(10,10,10,0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        cursor: pointer;
+        color: var(--white);
+        }
+        .nav-logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+        cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); }
+        .nav-cart {
+        position: relative;
+        background: var(--gold);
+        color: var(--black);
+        border: none;
+        padding: 0.6rem 1.4rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: background 0.2s;
+        }
+        .nav-cart:hover { background: #d4a43e; }
+        .cart-count {
+        position: absolute; top: -6px; right: -6px;
+        background: var(--orange); color: white;
+        width: 20px; height: 20px;
+        border-radius: 50%;
+        font-size: 0.7rem; font-weight: 500;
+        display: flex; align-items: center; justify-content: center;
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+        display: inline-block;
+        background: var(--gold);
+        color: var(--black);
+        border: none;
+        padding: 1rem 2.5rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        text-decoration: none;
+        }
+        .btn-primary:hover { background: #d4a43e; transform: translateY(-1px); }
+        .btn-outline {
+        display: inline-block;
+        background: transparent;
+        color: var(--white);
+        border: 1px solid var(--white);
+        padding: 0.9rem 2.2rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        }
+        .btn-outline:hover { background: var(--white); color: var(--black); }
+
+        /*  HOME PAGE  */
+        .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 72px;
+        overflow: hidden;
+        }
+        .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5rem 3rem 5rem 4rem;
+        position: relative;
+        }
+        .hero-tag {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        display: flex; align-items: center; gap: 0.75rem;
+        }
+        .hero-tag::before {
+        content: '';
+        display: inline-block;
+        width: 2rem; height: 1px;
+        background: var(--gold);
+        }
+        .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        margin-bottom: 2rem;
+        }
+        .hero-title em {
+        font-style: italic;
+        color: var(--gold);
+        }
+        .hero-sub {
+        font-size: 1.05rem;
+        font-weight: 300;
+        color: var(--muted);
+        max-width: 380px;
+        margin-bottom: 3rem;
+        line-height: 1.7;
+        }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .hero-stats {
+        display: flex; gap: 3rem;
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        }
+        .stat-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--white);
+        }
+        .stat-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        }
+        .hero-right {
+        position: relative;
+        background: var(--card-bg);
+        overflow: hidden;
+        }
+        .hero-img-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        height: 100%;
+        gap: 3px;
+        }
+        .hero-img-cell {
+        position: relative;
+        overflow: hidden;
+        background: #1a1a1a;
+        }
+        .hero-img-cell img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        filter: brightness(0.8) saturate(1.1);
+        transition: transform 0.6s ease;
+        }
+        .hero-img-cell:hover img { transform: scale(1.05); }
+        .hero-img-label {
+        position: absolute; bottom: 0.75rem; left: 0.75rem;
+        background: rgba(10,10,10,0.82);
+        color: var(--white);
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.6rem;
+        }
+        .hero-img-cell.large {
+        grid-row: span 2;
+        }
+
+        /* MARQUEE */
+        .marquee-wrap {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        padding: 1rem 0;
+        background: var(--card-bg);
+        }
+        .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 28s linear infinite;
+        }
+        .marquee-item {
+        display: flex; align-items: center; gap: 1.5rem;
+        padding: 0 3rem;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        }
+        .marquee-dot { color: var(--gold); font-size: 1.2rem; }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* CATEGORIES */
+        .section { padding: 6rem 4rem; }
+        .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 3rem;
+        }
+        .section-tag {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        }
+        .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        }
+        .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        }
+        .cat-card {
+        position: relative;
+        height: 260px;
+        overflow: hidden;
+        cursor: pointer;
+        background: var(--card-bg);
+        }
+        .cat-card img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        filter: brightness(0.6) saturate(1.2);
+        transition: transform 0.5s ease, filter 0.5s;
+        }
+        .cat-card:hover img { transform: scale(1.08); filter: brightness(0.5) saturate(1.3); }
+        .cat-label {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 2rem 1.25rem 1.25rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        }
+        .cat-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        }
+        .cat-count {
+        font-size: 0.75rem;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+        }
+        .cat-card::after {
+        content: '';
+        position: absolute; inset: 0;
+        border: 2px solid var(--gold);
+        opacity: 0;
+        transition: opacity 0.3s;
+        }
+        .cat-card:hover::after { opacity: 1; }
+
+        /* FEATURED DISHES */
+        .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        }
+        .dish-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: border-color 0.2s, transform 0.2s;
+        overflow: hidden;
+        }
+        .dish-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+        }
+        .dish-img {
+        width: 100%; height: 220px;
+        object-fit: cover;
+        filter: brightness(0.9) saturate(1.1);
+        transition: transform 0.4s;
+        display: block;
+        }
+        .dish-card:hover .dish-img { transform: scale(1.04); }
+        .dish-info { padding: 1.25rem; }
+        .dish-tags { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .tag {
+        font-size: 0.65rem;
+        font-family: 'DM Mono', monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.5rem;
+        border: 1px solid;
+        }
+        .tag-spicy { border-color: var(--orange); color: var(--orange); }
+        .tag-new { border-color: var(--gold); color: var(--gold); }
+        .tag-veg { border-color: #6abf69; color: #6abf69; }
+        .tag-popular { border-color: var(--muted); color: var(--muted); }
+        .dish-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        }
+        .dish-desc {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.5;
+        margin-bottom: 1rem;
+        }
+        .dish-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        }
+        .dish-price {
+        font-family: 'DM Mono', monospace;
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: var(--gold);
+        }
+        .add-btn {
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        width: 36px; height: 36px;
+        font-size: 1.4rem;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s;
+        }
+        .add-btn:hover { background: var(--gold); color: var(--black); }
+
+        /* HOW IT WORKS */
+        .how-section {
+        background: var(--card-bg);
+        padding: 6rem 4rem;
+        }
+        .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        position: relative;
+        }
+        .steps-grid::before {
+        content: '';
+        position: absolute;
+        top: 2rem; left: 12%; right: 12%;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--gold), var(--gold), transparent);
+        opacity: 0.3;
+        }
+        .step {
+        text-align: center;
+        padding: 2rem 1rem;
+        position: relative;
+        }
+        .step-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 4rem;
+        font-weight: 900;
+        color: var(--gold);
+        opacity: 0.15;
+        line-height: 1;
+        margin-bottom: -1rem;
+        }
+        .step-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        }
+        .step-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        }
+        .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+        /* TESTIMONIALS */
+        .testimonials { padding: 6rem 4rem; }
+        .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .test-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 2rem;
+        position: relative;
+        }
+        .test-card::before {
+        content: '"';
+        position: absolute; top: 1rem; right: 1.5rem;
+        font-family: 'Playfair Display', serif;
+        font-size: 5rem;
+        color: var(--gold);
+        opacity: 0.15;
+        line-height: 1;
+        }
+        .test-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+        .test-text { font-size: 0.9rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.5rem; }
+        .test-author { font-weight: 500; font-size: 0.85rem; }
+        .test-loc { font-size: 0.75rem; color: var(--muted); }
+
+        /* FOOTER */
+        footer {
+        background: #050505;
+        border-top: 1px solid var(--border);
+        padding: 4rem;
+        }
+        .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+        }
+        .footer-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        }
+        .footer-logo span { color: var(--gold); }
+        .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+        .footer-head {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.25rem;
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+        .footer-links a {
+        font-size: 0.85rem;
+        color: var(--muted);
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--white); }
+        .footer-bottom {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.75rem;
+        color: var(--muted);
+        }
+        .social-links { display: flex; gap: 1rem; }
+        .social-links a {
+        width: 36px; height: 36px;
+        border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: center;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: all 0.2s;
+        cursor: pointer;
+        }
+        .social-links a:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ========= MENU PAGE ========= */
+        .menu-hero {
+        padding: 10rem 4rem 4rem;
+        background: var(--card-bg);
+        border-bottom: 1px solid var(--border);
+        }
+        .menu-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.5rem;
+        }
+        .menu-hero-sub { color: var(--muted); font-size: 1rem; }
+        .menu-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem 4rem;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+        }
+        .filter-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 0.5rem 1.25rem;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+        border-color: var(--gold);
+        color: var(--gold);
+        }
+        .search-box {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 0.5rem 1rem;
+        }
+        .search-box input {
+        background: none;
+        border: none;
+        color: var(--white);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem;
+        outline: none;
+        width: 220px;
+        }
+        .search-box input::placeholder { color: var(--muted); }
+        .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        padding: 3rem 4rem;
+        }
+
+        /* ========= ABOUT PAGE ========= */
+        .about-hero {
+        padding: 10rem 4rem 5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: center;
+        }
+        .about-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+        }
+        .about-title em { font-style: italic; color: var(--gold); }
+        .about-body { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+        .about-img {
+        position: relative;
+        height: 560px;
+        }
+        .about-img img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        filter: brightness(0.85) saturate(1.1);
+        }
+        .about-img::before {
+        content: '';
+        position: absolute;
+        inset: -12px -12px 12px 12px;
+        border: 2px solid var(--gold);
+        z-index: -1;
+        opacity: 0.4;
+        }
+        .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        padding: 4rem;
+        background: var(--card-bg);
+        }
+        .value-card {
+        padding: 2rem;
+        border-left: 3px solid var(--gold);
+        }
+        .value-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .value-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        }
+        .value-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+        /* ========= CONTACT PAGE ========= */
+        .contact-wrap {
+        padding: 10rem 4rem 6rem;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 6rem;
+        }
+        .contact-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+        }
+        .contact-title em { font-style: italic; color: var(--gold); }
+        .contact-body { color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; }
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .contact-icon {
+        width: 44px; height: 44px; flex-shrink: 0;
+        border: 1px solid var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem;
+        color: var(--gold);
+        }
+        .contact-item-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; font-family: 'DM Mono', monospace; }
+        .contact-item-val { font-size: 0.95rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label {
+        display: block;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+        }
+        .form-input, .form-select, .form-textarea {
+        width: 100%;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--white);
+        padding: 0.9rem 1rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+        .form-select option { background: var(--black); }
+        .form-textarea { resize: vertical; min-height: 140px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ========= CART SIDEBAR ========= */
+        .cart-overlay {
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 200;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+        .cart-panel {
+        position: fixed; top: 0; right: 0; bottom: 0;
+        width: 420px;
+        background: #111;
+        border-left: 1px solid var(--border);
+        z-index: 201;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+        display: flex; flex-direction: column;
+        }
+        .cart-panel.open { transform: translateX(0); }
+        .cart-header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+        }
+        .cart-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        }
+        .cart-close {
+        background: none; border: none; color: var(--muted);
+        font-size: 1.5rem; cursor: pointer; line-height: 1;
+        }
+        .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+        .cart-item {
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+        }
+        .cart-item-img {
+        width: 64px; height: 64px;
+        object-fit: cover;
+        filter: brightness(0.9);
+        }
+        .cart-item-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .cart-item-price { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--gold); }
+        .cart-item-qty {
+        display: flex; align-items: center; gap: 0.5rem;
+        }
+        .qty-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--white);
+        width: 28px; height: 28px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; font-size: 1rem;
+        transition: all 0.2s;
+        }
+        .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .qty-num { font-family: 'DM Mono', monospace; font-size: 0.85rem; min-width: 20px; text-align: center; }
+        .cart-footer { padding: 1.5rem 2rem; border-top: 1px solid var(--border); }
+        .cart-subtotal {
+        display: flex; justify-content: space-between;
+        font-size: 0.85rem; color: var(--muted);
+        margin-bottom: 0.5rem;
+        }
+        .cart-total {
+        display: flex; justify-content: space-between;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem; font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+        }
+        .cart-total span:last-child { color: var(--gold); }
+        .empty-cart { text-align: center; padding: 4rem 2rem; color: var(--muted); }
+        .empty-cart-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* ========= CHECKOUT PAGE ========= */
+        .checkout-wrap {
+        padding: 9rem 4rem 4rem;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 4rem;
+        min-height: 100vh;
+        }
+        .checkout-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        }
+        .checkout-section-head {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.25rem;
+        margin-top: 2rem;
+        }
+        .checkout-section-head:first-of-type { margin-top: 0; }
+        .order-summary {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 2rem;
+        position: sticky;
+        top: 90px;
+        }
+        .order-summary-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem; font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+        }
+        .summary-item {
+        display: flex; justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.85rem;
+        }
+        .summary-item-name { color: var(--muted); }
+        .summary-item-price { font-family: 'DM Mono', monospace; }
+        .summary-total {
+        display: flex; justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem; font-weight: 700;
+        }
+        .summary-total span:last-child { color: var(--gold); }
+        .allergen-note {
+        background: rgba(232,184,75,0.07);
+        border: 1px solid rgba(232,184,75,0.3);
+        padding: 1rem;
+        margin-top: 1.5rem;
+        font-size: 0.75rem;
+        color: var(--gold);
+        line-height: 1.6;
+        }
+        .payment-options { display: flex; flex-direction: column; gap: 0.75rem; }
+        .payment-opt {
+        display: flex; align-items: center; gap: 1rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+        cursor: pointer;
+        transition: border-color 0.2s;
+        }
+        .payment-opt.selected { border-color: var(--gold); }
+        .payment-opt input { accent-color: var(--gold); }
+        .payment-opt-label { font-size: 0.9rem; }
+        .payment-opt-icons { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+        /* ========= CONFIRMATION PAGE ========= */
+        .confirm-wrap {
+        padding: 10rem 4rem;
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto;
+        }
+        .confirm-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+        .confirm-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem; font-weight: 900;
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+        }
+        .confirm-title em { color: var(--gold); font-style: italic; }
+        .confirm-body { color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; }
+        .confirm-order-num {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+        }
+        .confirm-details {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 1.5rem 2rem;
+        text-align: left;
+        margin-bottom: 2rem;
+        }
+        .confirm-row {
+        display: flex; justify-content: space-between;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.85rem;
+        }
+        .confirm-row:last-child { border-bottom: none; }
+        .confirm-row span:first-child { color: var(--muted); }
+        .confirm-row span:last-child { font-family: 'DM Mono', monospace; }
+        .confirm-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .whatsapp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #25d366;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        transition: background 0.2s;
+        }
+        .whatsapp-btn:hover { background: #1da851; }
+
+        /* TOAST */
+        .toast {
+        position: fixed;
+        bottom: 2rem; right: 2rem;
+        background: var(--gold);
+        color: var(--black);
+        padding: 0.9rem 1.5rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        z-index: 300;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Utility */
+        .text-gold { color: var(--gold); }
+        .mt-2 { margin-top: 2rem; }
+    </style>
+  </head>
+    <body>
+
+    <!-- NAV -->
+    <nav>
+    <div class="nav-logo" onclick="showPage('home')">Flavour<span>Haus</span></div>
+    <div class="nav-links">
+        <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+        <a onclick="showPage('menu')" id="nav-menu">Menu</a>
+        <a onclick="showPage('about')" id="nav-about">About</a>
+        <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    </div>
+    <button class="nav-cart" onclick="toggleCart()">
+        Cart
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+    </nav>
+
+    <!--  HOME PAGE -->
+    <div id="page-home" class="page active">
+    <section class="hero">
+        <div class="hero-left">
+        <p class="hero-tag">Premium Food Delivery · UK</p>
+        <h1 class="hero-title">
+            Food that<br>
+            <em>moves</em><br>
+            you.
+        </h1>
+        <p class="hero-sub">Handcrafted meals from the heart — spanning continents and cultures, delivered fresh to your door across the UK.</p>
+        <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('menu')">Order Now</button>
+            <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+        </div>
+        <div class="hero-stats">
+            <div>
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Dishes</div>
+            </div>
+            <div>
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Rating</div>
+            </div>
+            <div>
+            <div class="stat-num">45m</div>
+            <div class="stat-label">Avg Delivery</div>
+            </div>
+        </div>
+        </div>
+        <div class="hero-right">
+        <div class="hero-img-grid">
+            <div class="hero-img-cell large">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80" alt="Jollof rice dish"/>
+            <div class="hero-img-label">West African</div>
+            </div>
+            <div class="hero-img-cell">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt="Curry dish"/>
+            <div class="hero-img-label">South Asian</div>
+            </div>
+            <div class="hero-img-cell">
+            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=80" alt="Pasta dish"/>
+            <div class="hero-img-label">Mediterranean</div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot">✦</span> Fresh Daily <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Delivered Hot <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">West African Cuisine <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Caribbean Flavours <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Mediterranean Dishes <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Asian Fusion <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">No Compromise on Quality <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-dot">✦</span> Fresh Daily <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Delivered Hot <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">West African Cuisine <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Caribbean Flavours <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Mediterranean Dishes <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Asian Fusion <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">No Compromise on Quality <span class="marquee-dot">✦</span></span>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="section">
+        <div class="section-header">
+        <div>
+            <p class="section-tag">Browse by cuisine</p>
+            <h2 class="section-title">Explore Our<br>World Kitchen</h2>
+        </div>
+        <button class="btn-outline" onclick="showPage('menu')">View Full Menu</button>
+        </div>
+        <div class="cat-grid">
+        <div class="cat-card" onclick="filterMenu('West African')">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" alt="West African"/>
+            <div class="cat-label">
+            <div class="cat-name">West African</div>
+            <div class="cat-count">12 dishes</div>
+            </div>
+        </div>
+        <div class="cat-card" onclick="filterMenu('Caribbean')">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Caribbean"/>
+            <div class="cat-label">
+            <div class="cat-name">Caribbean</div>
+            <div class="cat-count">9 dishes</div>
+            </div>
+        </div>
+        <div class="cat-card" onclick="filterMenu('Asian')">
+            <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80" alt="Asian"/>
+            <div class="cat-label">
+            <div class="cat-name">Asian Fusion</div>
+            <div class="cat-count">14 dishes</div>
+            </div>
+        </div>
+        <div class="cat-card" onclick="filterMenu('Mediterranean')">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400&q=80" alt="Mediterranean"/>
+            <div class="cat-label">
+            <div class="cat-name">Mediterranean</div>
+            <div class="cat-count">11 dishes</div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="section" style="padding-top:0;">
+        <div class="section-header">
+        <div>
+            <p class="section-tag">Chef's selection</p>
+            <h2 class="section-title">Most Loved<br>Dishes</h2>
+        </div>
+        </div>
+        <div class="featured-grid" id="home-dishes"></div>
+    </section>
+
+    <!-- How It Works -->
+    <div class="how-section">
+        <div class="section-header">
+        <div>
+            <p class="section-tag">Simple process</p>
+            <h2 class="section-title">How It Works</h2>
+        </div>
+        </div>
+        <div class="steps-grid">
+        <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-icon">🍽️</div>
+            <div class="step-title">Browse the Menu</div>
+            <div class="step-desc">Explore dishes across multiple cuisines, with full allergen info on every item.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-icon">🛒</div>
+            <div class="step-title">Add to Cart</div>
+            <div class="step-desc">Pick your favourites, adjust quantities, add special instructions.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-icon">💳</div>
+            <div class="step-title">Checkout Securely</div>
+            <div class="step-desc">Fast, secure checkout with card or PayPal. Your data is always protected.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-icon">🚀</div>
+            <div class="step-title">Enjoy Delivery</div>
+            <div class="step-desc">Fresh, hot food at your door. Track your order via WhatsApp updates.</div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header">
+        <div>
+            <p class="section-tag">Customer love</p>
+            <h2 class="section-title">What People<br>Are Saying</h2>
+        </div>
+        </div>
+        <div class="test-grid">
+        <div class="test-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-text">The jollof rice brought me right back home. Perfectly seasoned, arrived piping hot. FlavourHaus has spoiled me for any other delivery.</p>
+            <div class="test-author">Amara O.</div>
+            <div class="test-loc">London, UK</div>
+        </div>
+        <div class="test-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-text">Ordered the curry bowl and the pad thai — both were incredible. The freshness hit different. My whole flatmate group is obsessed now.</p>
+            <div class="test-author">James T.</div>
+            <div class="test-loc">Manchester, UK</div>
+        </div>
+        <div class="test-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-text">Fast delivery, beautiful packaging, and food that actually tastes homemade. Finally a service that takes quality as seriously as I do.</p>
+            <div class="test-author">Priya N.</div>
+            <div class="test-loc">Birmingham, UK</div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+        <div>
+            <div class="footer-logo">Flavour<span>Haus</span></div>
+            <p class="footer-desc">Premium multi-cuisine food delivery across the UK. Made with love, delivered with care.</p>
+        </div>
+        <div>
+            <p class="footer-head">Navigate</p>
+            <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('menu')">Menu</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-head">Cuisines</p>
+            <ul class="footer-links">
+            <li><a onclick="filterMenu('West African')">West African</a></li>
+            <li><a onclick="filterMenu('Caribbean')">Caribbean</a></li>
+            <li><a onclick="filterMenu('Asian')">Asian Fusion</a></li>
+            <li><a onclick="filterMenu('Mediterranean')">Mediterranean</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-head">Contact</p>
+            <ul class="footer-links">
+            <li><a>hello@flavourhaus.co.uk</a></li>
+            <li><a>+44 7700 000000</a></li>
+            <li><a>WhatsApp Orders</a></li>
+            <li><a>Mon–Sun: 11am–10pm</a></li>
+            </ul>
+        </div>
+        </div>
+        <div class="footer-bottom">
+        <span>© 2025 FlavourHaus. All rights reserved. Allergen info available on all products.</span>
+        <div class="social-links">
+            <a title="Instagram">IG</a>
+            <a title="TikTok">TK</a>
+            <a title="Facebook">FB</a>
+        </div>
+        </div>
+    </footer>
+    </div>
+
+    <!--  MENU PAGE -->
+    <div id="page-menu" class="page">
+    <div class="menu-hero">
+        <p class="section-tag">Full menu</p>
+        <h1 class="menu-hero-title">Everything on<br>the Table</h1>
+        <p class="menu-hero-sub">Multi-cuisine dishes made fresh daily. Full allergen info on every item.</p>
+    </div>
+    <div class="menu-controls">
+        <button class="filter-btn active" onclick="filterMenu('All')">All</button>
+        <button class="filter-btn" onclick="filterMenu('West African')">West African</button>
+        <button class="filter-btn" onclick="filterMenu('Caribbean')">Caribbean</button>
+        <button class="filter-btn" onclick="filterMenu('Asian')">Asian Fusion</button>
+        <button class="filter-btn" onclick="filterMenu('Mediterranean')">Mediterranean</button>
+        <div class="search-box">
+        <span style="color:var(--muted)">🔍</span>
+        <input type="text" placeholder="Search dishes..." id="search-input" oninput="searchDishes()"/>
+        </div>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <footer style="margin-top:0;">
+        <div class="footer-bottom" style="padding:2rem 4rem;">
+        <span>© 2025 FlavourHaus. Allergen information is displayed on every product page. Always inform us of any allergies at checkout.</span>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ===================== ABOUT PAGE ===================== -->
+    <div id="page-about" class="page">
+    <section class="about-hero">
+        <div>
+        <p class="section-tag">Our Story</p>
+        <h1 class="about-title">Born from<br><em>passion</em>,<br>built on flavour.</h1>
+        <p class="about-body">FlavourHaus started as a single kitchen and a big dream — to bring the warmth of home cooking to people across the UK who craved something more than ordinary delivery.</p>
+        <p class="about-body">From slow-cooked West African stews to bold Caribbean marinades, fragrant Asian curries to sunshine Mediterranean plates — every dish is made by hand, in small batches, using fresh ingredients sourced daily.</p>
+        <p class="about-body">No shortcuts. No compromises. Just real food, made with love.</p>
+        <button class="btn-primary mt-2" onclick="showPage('menu')">Explore Our Menu</button>
+        </div>
+        <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Chef cooking"/>
+        </div>
+    </section>
+    <div class="values-grid">
+        <div class="value-card">
+        <div class="value-icon">🌿</div>
+        <div class="value-title">Fresh Ingredients</div>
+        <p class="value-text">We source fresh produce daily. No frozen shortcuts — every ingredient is chosen for quality and flavour.</p>
+        </div>
+        <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <div class="value-title">World Cuisines</div>
+        <p class="value-text">We celebrate food culture from across the globe — cooked authentically and served with pride.</p>
+        </div>
+        <div class="value-card">
+        <div class="value-icon">🔒</div>
+        <div class="value-title">Allergen Safe</div>
+        <p class="value-text">Full allergen information on every dish, in line with UK food labelling law. Your safety is non-negotiable.</p>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-bottom" style="padding:2rem 4rem;">
+        <span>© 2025 FlavourHaus. Premium multi-cuisine delivery across the UK.</span>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ===================== CONTACT PAGE ===================== -->
+    <div id="page-contact" class="page">
+    <div class="contact-wrap">
+        <div>
+        <p class="section-tag">Get in touch</p>
+        <h1 class="contact-title">We'd love<br>to <em>hear</em><br>from you.</h1>
+        <p class="contact-body">Questions, special orders, catering enquiries — we're here and we respond fast. You can also reach us directly on WhatsApp for the quickest reply.</p>
+        <div class="contact-info">
+            <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+                <div class="contact-item-label">Location</div>
+                <div class="contact-item-val">United Kingdom</div>
+            </div>
+            </div>
+            <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+                <div class="contact-item-label">WhatsApp</div>
+                <div class="contact-item-val">+44 7700 000000</div>
+            </div>
+            </div>
+            <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-val">hello@flavourhaus.co.uk</div>
+            </div>
+            </div>
+            <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+                <div class="contact-item-label">Hours</div>
+                <div class="contact-item-val">Mon–Sun: 11am – 10pm</div>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div>
+        <div class="form-row">
+            <div class="form-group">
+            <label class="form-label">First name</label>
+            <input class="form-input" type="text" placeholder="Ada"/>
+            </div>
+            <div class="form-group">
+            <label class="form-label">Last name</label>
+            <input class="form-input" type="text" placeholder="Johnson"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email address</label>
+            <input class="form-input" type="email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-select">
+            <option value="">Select a topic</option>
+            <option>General enquiry</option>
+            <option>Order issue</option>
+            <option>Catering / special order</option>
+            <option>Allergen query</option>
+            <option>Feedback</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitContact()" style="width:100%;text-align:center;display:block;">Send Message</button>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-bottom" style="padding:2rem 4rem;">
+        <span>© 2025 FlavourHaus. We typically respond within 2 hours.</span>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ===================== CHECKOUT PAGE ===================== -->
+    <div id="page-checkout" class="page">
+    <div class="checkout-wrap">
+        <div>
+        <h1 class="checkout-title">Checkout</h1>
+        <p class="checkout-section-head">Delivery details</p>
+        <div class="form-row">
+            <div class="form-group">
+            <label class="form-label">First name</label>
+            <input class="form-input" type="text" id="co-fname"/>
+            </div>
+            <div class="form-group">
+            <label class="form-label">Last name</label>
+            <input class="form-input" type="text" id="co-lname"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email address</label>
+            <input class="form-input" type="email" id="co-email"/>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Phone number</label>
+            <input class="form-input" type="tel" id="co-phone"/>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Delivery address</label>
+            <input class="form-input" type="text" placeholder="Street address"/>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" type="text"/>
+            </div>
+            <div class="form-group">
+            <label class="form-label">Postcode</label>
+            <input class="form-input" type="text"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Delivery notes (optional)</label>
+            <input class="form-input" type="text" placeholder="Leave at door, buzz flat 3B, etc."/>
+        </div>
+
+        <p class="checkout-section-head" style="margin-top:2rem;">Allergen information</p>
+        <div class="form-group">
+            <label class="form-label">Any allergies or dietary requirements?</label>
+            <textarea class="form-textarea" style="min-height:80px;" placeholder="e.g. Nut allergy, gluten free, vegetarian..."></textarea>
+        </div>
+
+        <p class="checkout-section-head">Payment method</p>
+        <div class="payment-options">
+            <label class="payment-opt selected">
+            <input type="radio" name="payment" checked/> 
+            <span class="payment-opt-label">💳 Card payment</span>
+            <span class="payment-opt-icons">VISA · MC · AMEX</span>
+            </label>
+            <label class="payment-opt">
+            <input type="radio" name="payment"/>
+            <span class="payment-opt-label">🅿️ PayPal</span>
+            <span class="payment-opt-icons">Secure checkout</span>
+            </label>
+        </div>
+
+        <button class="btn-primary" style="width:100%;text-align:center;display:block;margin-top:2rem;padding:1.2rem;" onclick="placeOrder()">
+            Place Order
+        </button>
+        </div>
+        <div>
+        <div class="order-summary">
+            <div class="order-summary-title">Your Order</div>
+            <div id="checkout-items"></div>
+            <div class="allergen-note">
+            ⚠️ Allergen info: Please declare any allergies above. Full allergen details are listed on each product page. UK food safety standards are strictly followed.
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- ===================== CONFIRMATION PAGE ===================== -->
+    <div id="page-confirm" class="page">
+    <div class="confirm-wrap">
+        <div class="confirm-icon">🎉</div>
+        <div class="confirm-order-num" id="confirm-order-num">ORDER #FH-000000</div>
+        <h1 class="confirm-title">Order <em>placed!</em></h1>
+        <p class="confirm-body">Thank you so much for your order. We're already on it — your food will be freshly prepared and on its way to you within 45 minutes. You'll receive a WhatsApp update when it's out for delivery.</p>
+        <div class="confirm-details" id="confirm-details"></div>
+        <div class="confirm-actions">
+        <a class="whatsapp-btn" href="#" onclick="return false;">
+            📲 Track on WhatsApp
+        </a>
+        <button class="btn-outline" onclick="showPage('menu')">Order Again</button>
+        <button class="btn-outline" onclick="showPage('home')">Back to Home</button>
+        </div>
+    </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+        <span class="cart-title">Your Cart</span>
+        <button class="cart-close" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cart-items-list"></div>
+    <div class="cart-footer">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal-val">£0.00</span></div>
+        <div class="cart-subtotal"><span>Delivery</span><span>£2.99</span></div>
+        <div class="cart-total"><span>Total</span><span id="cart-total-val">£0.00</span></div>
+        <button class="btn-primary" style="width:100%;text-align:center;display:block;" onclick="goCheckout()">Proceed to Checkout</button>
+    </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+    const dishes = [
+    { id:1, name:"Jollof Rice & Suya", cat:"West African", price:12.99, tags:["spicy","popular"], desc:"Smoky party jollof rice with tender suya-spiced beef skewers.", img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80", allergens:"Gluten, Soy, Groundnut" },
+    { id:2, name:"Egusi Soup & Pounded Yam", cat:"West African", price:14.49, tags:["popular"], desc:"Rich melon seed soup with assorted meat, served with smooth pounded yam.", img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80", allergens:"None declared" },
+    { id:3, name:"Jerk Chicken Platter", cat:"Caribbean", price:13.50, tags:["spicy","new"], desc:"Authentic Jamaican jerk chicken, slow-grilled with festival dumplings and rice.", img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80", allergens:"Soy" },
+    { id:4, name:"Pad Thai Noodles", cat:"Asian", price:11.99, tags:["popular","veg"], desc:"Classic stir-fried rice noodles with tamarind, tofu, spring onion and peanuts.", img:"https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80", allergens:"Gluten, Peanuts, Eggs, Soy" },
+    { id:5, name:"Lamb Shawarma Wrap", cat:"Mediterranean", price:10.99, tags:["popular"], desc:"Slow-roasted spiced lamb in warm flatbread with garlic sauce and pickles.", img:"https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80", allergens:"Gluten, Sesame, Dairy" },
+    { id:6, name:"Prawn Curry Bowl", cat:"Asian", price:13.99, tags:["spicy","new"], desc:"Coconut milk prawn curry with fragrant jasmine rice and crispy shallots.", img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80", allergens:"Crustaceans, Soy, Coconut" },
+    { id:7, name:"Ackee & Saltfish", cat:"Caribbean", price:12.50, tags:["popular"], desc:"Jamaica's national dish — ackee sautéed with saltfish, scotch bonnet and plantain.", img:"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600&q=80", allergens:"Fish" },
+    { id:8, name:"Greek Mezze Box", cat:"Mediterranean", price:14.99, tags:["veg","new"], desc:"Hummus, falafel, olives, tzatziki, warm pitta and grilled halloumi.", img:"https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80", allergens:"Gluten, Dairy, Sesame, Eggs" },
+    { id:9, name:"Suya Beef Skewers", cat:"West African", price:9.99, tags:["spicy"], desc:"Spiced thinly sliced beef skewers grilled over charcoal, served with sliced onions.", img:"https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80", allergens:"Groundnut, Soy" },
+    ];
+
+    let cart = [];
+    let activeFilter = 'All';
+
+    function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 'menu') renderMenu(dishes.filter(d => activeFilter === 'All' || d.cat === activeFilter));
+    if (id === 'home') renderHomeDishes();
+    if (id === 'checkout') renderCheckoutSummary();
+    }
+
+    function renderDishCard(d, container) {
+    const tagHtml = d.tags.map(t => `<span class="tag tag-${t}">${t}</span>`).join('');
+    const card = document.createElement('div');
+    card.className = 'dish-card';
+    card.innerHTML = `
+        <img class="dish-img" src="${d.img}" alt="${d.name}" loading="lazy"/>
+        <div class="dish-info">
+        <div class="dish-tags">${tagHtml}</div>
+        <div class="dish-name">${d.name}</div>
+        <div class="dish-desc">${d.desc}</div>
+        <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.75rem;font-family:'DM Mono',monospace;">Allergens: ${d.allergens}</div>
+        <div class="dish-footer">
+            <span class="dish-price">£${d.price.toFixed(2)}</span>
+            <button class="add-btn" onclick="addToCart(${d.id})">+</button>
+        </div>
+        </div>`;
+    container.appendChild(card);
+    }
+
+    function renderHomeDishes() {
+    const c = document.getElementById('home-dishes');
+    c.innerHTML = '';
+    dishes.filter(d => d.tags.includes('popular')).slice(0,3).forEach(d => renderDishCard(d, c));
+    }
+
+    function renderMenu(list) {
+    const c = document.getElementById('menu-grid');
+    c.innerHTML = '';
+    if (!list.length) { c.innerHTML = '<p style="color:var(--muted);padding:2rem">No dishes found.</p>'; return; }
+    list.forEach(d => renderDishCard(d, c));
+    }
+
+    function filterMenu(cat) {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.filter-btn').forEach(b => { if (b.textContent.trim() === cat || (cat === 'All' && b.textContent.trim() === 'All')) b.classList.add('active'); });
+    const list = cat === 'All' ? dishes : dishes.filter(d => d.cat === cat);
+    renderMenu(list);
+    showPage('menu');
+    }
+
+    function searchDishes() {
+    const q = document.getElementById('search-input').value.toLowerCase();
+    const list = dishes.filter(d => d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q));
+    renderMenu(list);
+    }
+
+    function addToCart(id) {
+    const dish = dishes.find(d => d.id === id);
+    const existing = cart.find(i => i.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...dish, qty: 1 });
+    updateCartUI();
+    showToast(`${dish.name} added to cart`);
+    }
+
+    function updateCartUI() {
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-subtotal-val').textContent = '£' + total.toFixed(2);
+    document.getElementById('cart-total-val').textContent = '£' + (total + 2.99).toFixed(2);
+    renderCartItems();
+    }
+
+    function renderCartItems() {
+    const c = document.getElementById('cart-items-list');
+    if (!cart.length) {
+        c.innerHTML = '<div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div>';
+        return;
+    }
+    c.innerHTML = cart.map(i => `
+        <div class="cart-item">
+        <img class="cart-item-img" src="${i.img}" alt="${i.name}"/>
+        <div>
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-price">£${(i.price * i.qty).toFixed(2)}</div>
+        </div>
+        <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">−</button>
+            <span class="qty-num">${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+        </div>
+        </div>`).join('');
+    }
+
+    function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+    }
+
+    function toggleCart() {
+    document.getElementById('cart-overlay').classList.toggle('open');
+    document.getElementById('cart-panel').classList.toggle('open');
+    renderCartItems();
+    }
+
+    function goCheckout() {
+    toggleCart();
+    showPage('checkout');
+    }
+
+    function renderCheckoutSummary() {
+    const c = document.getElementById('checkout-items');
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    c.innerHTML = cart.map(i => `
+        <div class="summary-item">
+        <span class="summary-item-name">${i.name} × ${i.qty}</span>
+        <span>£${(i.price * i.qty).toFixed(2)}</span>
+        </div>`).join('') +
+        `<div class="summary-item"><span class="summary-item-name">Delivery</span><span>£2.99</span></div>
+        <div class="summary-total"><span>Total</span><span>£${(total + 2.99).toFixed(2)}</span></div>`;
+    }
+
+    function placeOrder() {
+    const fname = document.getElementById('co-fname').value || 'Customer';
+    const orderNum = 'FH-' + Math.floor(100000 + Math.random() * 900000);
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0) + 2.99;
+    document.getElementById('confirm-order-num').textContent = 'ORDER #' + orderNum;
+    document.getElementById('confirm-details').innerHTML = `
+        <div class="confirm-row"><span>Order number</span><span>${orderNum}</span></div>
+        <div class="confirm-row"><span>Items</span><span>${cart.reduce((s,i)=>s+i.qty,0)} items</span></div>
+        <div class="confirm-row"><span>Total paid</span><span>£${total.toFixed(2)}</span></div>
+        <div class="confirm-row"><span>Estimated delivery</span><span>45 minutes</span></div>
+        <div class="confirm-row"><span>WhatsApp updates</span><span>Will be sent</span></div>`;
+    cart = [];
+    updateCartUI();
+    showPage('confirm');
+    }
+
+    function submitContact() {
+    showToast('Message sent! We\'ll reply within 2 hours.');
+    }
+
+    function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    document.querySelectorAll('.payment-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+        document.querySelectorAll('.payment-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+    });
+    });
+
+    renderHomeDishes();
+    renderMenu(dishes);
+    updateCartUI();
+    </script>
+    </body>
+</html>
